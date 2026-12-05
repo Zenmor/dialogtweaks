@@ -10,7 +10,6 @@ import me.zenmor.dialogtweaks.platform.fabric.FabricPlatform;
 
 @SuppressWarnings("LoggingSimilarMessage")
 public class DialogTweaks {
-
 	public static final String MOD_ID = /*$ mod_id*/"dialogtweaks";
 	public static final String MOD_VERSION = /*$ mod_version*/"0.1.0";
 	public static final String MOD_FRIENDLY_NAME = /*$ mod_name*/"DialogTweaks";

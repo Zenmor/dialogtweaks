@@ -8,9 +8,6 @@ stonecutter {
 		replace("ResourceLocation", "Identifier")
 		replace("location()", "identifier()")
 	}
-	replacements.string(current.parsed >= "26.1.2") {
-		replace("FabricDataOutput", "FabricPackOutput")
-	}
 }
 
 platform {
@@ -48,13 +45,6 @@ loom {
 		runDirectory.set(layout.projectDirectory.dir("run"))
 		jvmArguments.addAll(devJvmArgs)
 		displayName.set("Fabric Server")
-	}
-}
-
-fabricApi {
-	configureDataGeneration {
-		outputDirectory = file("${rootDir}/versions/datagen/${sc.current.version}/src/main/generated")
-		client = true
 	}
 }
 
