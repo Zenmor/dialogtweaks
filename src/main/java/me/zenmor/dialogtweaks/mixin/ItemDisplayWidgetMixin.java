@@ -17,6 +17,6 @@ public class ItemDisplayWidgetMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ItemDisplayWidget;isFocused()Z")
 	)
 	private boolean hide(ItemDisplayWidget instance, Operation<Boolean> original) {
-		return !DialogContext.isDialogScreenOpen() && original.call(instance);
+		return !DialogContext.shouldHideFocus() && original.call(instance);
 	}
 }

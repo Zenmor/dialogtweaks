@@ -2,7 +2,7 @@
 id = "dialogtweaks"
 name = "DialogTweaks"
 group = "me.zenmor"
-version = "0.1.0"
+version = "0.2.0"
 channel_tag = ""
 description = "Tweaks for Minecraft dialog screens"
 authors = ["Zenmor"]
@@ -47,19 +47,23 @@ deps.fabric-loader = "0.19.5"
 deps.minecraft = "1.21.11"
 deps.fabric-api = "0.141.6+1.21.11"
 deps.modmenu = "17.0.1-beta.1"
+deps.cloth-config = "21.11.153"
 
 [fabric."26.1.2"]
 deps.minecraft = "26.1.2"
 deps.fabric-api = "0.155.3+26.1.2"
 deps.modmenu = "18.0.0-alpha.8"
+deps.cloth-config = "26.1.154"
 publish.additionalVersions = ["26.1.1", "26.1"]
 
 [fabric."26.2"]
 deps.minecraft = "26.2"
 deps.fabric-api = "0.161.0+26.2"
 deps.modmenu = "20.0.2"
+deps.cloth-config = "26.2.155"
 
 [fabric."26.3"]
 deps.minecraft = "26.3"
 deps.fabric-api = "0.165.2+26.3"
 deps.modmenu = "21.0.0"
+deps.cloth-config = "26.3.161"

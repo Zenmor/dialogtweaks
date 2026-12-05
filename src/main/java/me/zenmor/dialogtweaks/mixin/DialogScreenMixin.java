@@ -1,6 +1,7 @@
 package me.zenmor.dialogtweaks.mixin;
 
 import dev.kikugie.fletching_table.annotation.MixinEnvironment;
+import me.zenmor.dialogtweaks.DialogTweaksConfig;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
@@ -31,12 +32,23 @@ public abstract class DialogScreenMixin extends Screen {
 
 	@Inject(method = "createTitleWithWarningButton", at = @At("HEAD"), cancellable = true)
 	private void titleOnly(CallbackInfoReturnable<LayoutElement> cir) {
-		cir.setReturnValue(new StringWidget(this.title, this.font));
+		if (DialogTweaksConfig.get().hideWarningButton) {
+			cir.setReturnValue(new StringWidget(this.title, this.font));
+		}
 	}
 
 	@Inject(method = "init", at = @At("RETURN"))
 	private void hideWarningButton(CallbackInfo ci) {
-		this.removeWidget(this.warningButton);
+		if (DialogTweaksConfig.get().hideWarningButton) {
+			this.removeWidget(this.warningButton);
+		}
+	}
+
+	@Inject(method = "shouldCloseOnEsc", at = @At("HEAD"), cancellable = true)
+	private void alwaysAllowEscape(CallbackInfoReturnable<Boolean> cir) {
+		if (DialogTweaksConfig.get().alwaysAllowEscape) {
+			cir.setReturnValue(true);
+		}
 	}
 
 	@Override
@@ -45,7 +57,8 @@ public abstract class DialogScreenMixin extends Screen {
 			return true;
 		}
 
-		if (this.minecraft.options.keyInventory.matches(event) && this.shouldCloseOnEsc() && !this.isTyping()) {
+		if (DialogTweaksConfig.get().closeWithInventoryKey && this.minecraft.options.keyInventory.matches(event)
+				&& this.shouldCloseOnEsc() && !this.isTyping()) {
 			this.onClose();
 			return true;
 		}

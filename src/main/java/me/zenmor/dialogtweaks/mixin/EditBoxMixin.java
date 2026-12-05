@@ -17,6 +17,6 @@ public class EditBoxMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/EditBox;isFocused()Z", ordinal = 0)
 	)
 	private boolean hide(EditBox instance, Operation<Boolean> original) {
-		return !DialogContext.isDialogScreenOpen() && original.call(instance);
+		return !DialogContext.shouldHideFocus() && original.call(instance);
 	}
 }

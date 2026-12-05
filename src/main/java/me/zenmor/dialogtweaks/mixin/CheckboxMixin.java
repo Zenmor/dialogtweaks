@@ -17,6 +17,6 @@ public class CheckboxMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Checkbox;isFocused()Z")
 	)
 	private boolean hide(Checkbox instance, Operation<Boolean> original) {
-		return !DialogContext.isDialogScreenOpen() && original.call(instance);
+		return !DialogContext.shouldHideFocus() && original.call(instance);
 	}
 }

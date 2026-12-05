@@ -17,6 +17,6 @@ public class FocusableTextWidgetMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/FocusableTextWidget;isFocused()Z")
 	)
 	private boolean hide(FocusableTextWidget instance, Operation<Boolean> original) {
-		return !DialogContext.isDialogScreenOpen() && original.call(instance);
+		return !DialogContext.shouldHideFocus() && original.call(instance);
 	}
 }

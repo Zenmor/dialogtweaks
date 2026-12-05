@@ -17,6 +17,6 @@ public class AbstractButtonMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractButton;isHoveredOrFocused()Z")
 	)
 	private boolean hide(AbstractButton instance, Operation<Boolean> original) {
-		return DialogContext.isDialogScreenOpen() ? instance.isHovered() : original.call(instance);
+		return DialogContext.shouldHideFocus() ? instance.isHovered() : original.call(instance);
 	}
 }

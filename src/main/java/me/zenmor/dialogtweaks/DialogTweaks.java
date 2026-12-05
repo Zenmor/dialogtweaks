@@ -25,6 +25,7 @@ public class DialogTweaks {
 	public static void onInitializeClient() {
 		LOGGER.info("Initializing {} Client on {}", MOD_ID, DialogTweaks.xplat().loader());
 		LOGGER.debug("{}: { version: {}; friendly_name: {} }", MOD_ID, MOD_VERSION, MOD_FRIENDLY_NAME);
+		DialogTweaksConfig.load();
 	}
 
 	public static Platform xplat() {

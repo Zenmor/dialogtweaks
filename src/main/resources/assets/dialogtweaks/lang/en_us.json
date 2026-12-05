@@ -1,0 +1,12 @@
+{
+  "dialogtweaks.config.title": "DialogTweaks",
+  "dialogtweaks.config.general": "General",
+  "dialogtweaks.config.hideFocusHighlight": "Hide white outline",
+  "dialogtweaks.config.hideFocusHighlight.desc": "Stops the white outline from appearing when selecting things in dialogs",
+  "dialogtweaks.config.hideWarningButton": "Hide warning button",
+  "dialogtweaks.config.hideWarningButton.desc": "Removes the obnoxious warning button next to the title of dialogs",
+  "dialogtweaks.config.closeWithInventoryKey": "Close with inventory key",
+  "dialogtweaks.config.closeWithInventoryKey.desc": "Press E (or whatever your open inventory button is) to close the dialog, like in normal chest GUIs",
+  "dialogtweaks.config.alwaysAllowEscape": "Always allow escape",
+  "dialogtweaks.config.alwaysAllowEscape.desc": "Lets you close any dialog with escape, even if the server turned it off"
+}

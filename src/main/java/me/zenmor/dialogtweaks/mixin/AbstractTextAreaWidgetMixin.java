@@ -17,6 +17,6 @@ public class AbstractTextAreaWidgetMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractTextAreaWidget;isFocused()Z")
 	)
 	private boolean hide(AbstractTextAreaWidget instance, Operation<Boolean> original) {
-		return !DialogContext.isDialogScreenOpen() && original.call(instance);
+		return !DialogContext.shouldHideFocus() && original.call(instance);
 	}
 }

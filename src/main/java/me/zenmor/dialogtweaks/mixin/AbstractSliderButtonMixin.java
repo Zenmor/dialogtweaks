@@ -17,6 +17,6 @@ public class AbstractSliderButtonMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractSliderButton;isFocused()Z")
 	)
 	private boolean hide(AbstractSliderButton instance, Operation<Boolean> original) {
-		return !DialogContext.isDialogScreenOpen() && original.call(instance);
+		return !DialogContext.shouldHideFocus() && original.call(instance);
 	}
 }
