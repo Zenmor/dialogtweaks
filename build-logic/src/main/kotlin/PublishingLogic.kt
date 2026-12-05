@@ -96,8 +96,13 @@ fun Project.configureModPublishing(ctx: Context) {
 			}
 		}
 
-		modrinth(ctx, ctx.publishAdditionalVersions, mrStaging, modrinthAccessToken)
-		if (!mrStaging) curseforge(ctx, ctx.publishAdditionalVersions, curseforgeAccessToken)
+		// Only publish to platforms that have a project configured.
+		if (!env("PUB_MODRINTH_PROJECT_ID").isNullOrBlank()) {
+			modrinth(ctx, ctx.publishAdditionalVersions, mrStaging, modrinthAccessToken)
+		}
+		if (!mrStaging && !env("PUB_CURSEFORGE_PROJECT_ID").isNullOrBlank()) {
+			curseforge(ctx, ctx.publishAdditionalVersions, curseforgeAccessToken)
+		}
 	}
 }
 
