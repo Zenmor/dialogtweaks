@@ -6,6 +6,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.components.StringWidget;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.screens.Screen;
@@ -68,6 +69,9 @@ public abstract class DialogScreenMixin extends Screen {
 
 	private boolean isTyping() {
 		GuiEventListener focused = this.getFocused();
+		while (focused instanceof ContainerEventHandler container && container.getFocused() != null) {
+			focused = container.getFocused();
+		}
 		return focused instanceof EditBox || focused instanceof MultiLineEditBox;
 	}
 }
