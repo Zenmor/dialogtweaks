@@ -1,6 +1,7 @@
 package me.zenmor.dialogtweaks.mixin;
 
 import dev.kikugie.fletching_table.annotation.MixinEnvironment;
+import me.zenmor.dialogtweaks.DialogContext;
 import me.zenmor.dialogtweaks.DialogTweaksConfig;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -13,6 +14,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.dialog.DialogScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.dialog.Dialog;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,6 +29,10 @@ public abstract class DialogScreenMixin extends Screen {
 
 	@Shadow
 	private Button warningButton;
+
+	@Shadow
+	@Final
+	private Dialog dialog;
 
 	protected DialogScreenMixin(Component title) {
 		super(title);
@@ -49,6 +56,13 @@ public abstract class DialogScreenMixin extends Screen {
 	private void alwaysAllowEscape(CallbackInfoReturnable<Boolean> cir) {
 		if (DialogTweaksConfig.get().alwaysAllowEscape) {
 			cir.setReturnValue(true);
+		}
+	}
+
+	@Inject(method = "onClose", at = @At("HEAD"))
+	private void rememberForcedClose(CallbackInfo ci) {
+		if (DialogTweaksConfig.get().alwaysAllowEscape && !this.dialog.common().canCloseWithEscape()) {
+			DialogContext.forceClosed(this.dialog);
 		}
 	}
 
