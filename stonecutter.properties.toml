@@ -2,7 +2,7 @@
 id = "dialogtweaks"
 name = "DialogTweaks"
 group = "me.zenmor"
-version = "0.2.0"
+version = "0.2.1"
 channel_tag = ""
 description = "Tweaks for Minecraft dialog screens"
 authors = ["Zenmor"]
