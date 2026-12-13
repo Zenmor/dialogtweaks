@@ -14,7 +14,11 @@ public class AbstractButtonMixin {
 
 	@WrapOperation(
 		method = {"renderDefaultSprite", "extractDefaultSprite"},
+		//? if >= 26.4 {
+		/*at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractButton;isHighlighted()Z")
+		*///?} else {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractButton;isHoveredOrFocused()Z")
+		//?}
 	)
 	private boolean hide(AbstractButton instance, Operation<Boolean> original) {
 		return DialogContext.shouldHideFocus() ? instance.isHovered() : original.call(instance);

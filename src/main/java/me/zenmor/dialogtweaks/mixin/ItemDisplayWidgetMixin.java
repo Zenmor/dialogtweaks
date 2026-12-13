@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(ItemDisplayWidget.class)
 @MixinEnvironment(type = MixinEnvironment.Env.CLIENT)
 public class ItemDisplayWidgetMixin {
+	//? if < 26.4 {
 
 	@WrapOperation(
 		method = {"renderWidget", "extractWidgetRenderState"},
@@ -19,4 +20,5 @@ public class ItemDisplayWidgetMixin {
 	private boolean hide(ItemDisplayWidget instance, Operation<Boolean> original) {
 		return !DialogContext.shouldHideFocus() && original.call(instance);
 	}
+	//?}
 }

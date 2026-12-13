@@ -14,7 +14,11 @@ public class AbstractTextAreaWidgetMixin {
 
 	@WrapOperation(
 		method = {"renderBorder", "extractBorder"},
+		//? if >= 26.4 {
+		/*at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractTextAreaWidget;isHighlighted()Z")
+		*///?} else {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/AbstractTextAreaWidget;isFocused()Z")
+		//?}
 	)
 	private boolean hide(AbstractTextAreaWidget instance, Operation<Boolean> original) {
 		return !DialogContext.shouldHideFocus() && original.call(instance);

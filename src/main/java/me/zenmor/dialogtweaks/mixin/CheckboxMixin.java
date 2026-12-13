@@ -14,7 +14,11 @@ public class CheckboxMixin {
 
 	@WrapOperation(
 		method = {"renderContents", "extractContents"},
+		//? if >= 26.4 {
+		/*at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Checkbox;isHighlighted()Z")
+		*///?} else {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/Checkbox;isFocused()Z")
+		//?}
 	)
 	private boolean hide(Checkbox instance, Operation<Boolean> original) {
 		return !DialogContext.shouldHideFocus() && original.call(instance);
